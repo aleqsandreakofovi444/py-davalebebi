@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>რეგისტრაცია</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__content">
+      <nav class="topbar" aria-label="მთავარი ნავიგაცია">
+        <a class="brand" href="index.html" aria-label="TasteLab Home">
+          <span class="brand__logo" aria-hidden="true"></span>
+          <span class="brand__text">TasteLab</span>
+        </a>
+        <div class="topbar__links">
+          <a href="index.html" data-i18n="nav_menu">მენიუ</a>
+          <a href="cart.html" data-i18n="nav_cart">კალათა</a>
+          <a href="login.html" data-auth="guest" data-i18n="nav_login">შესვლა</a>
+          <a href="register.html" data-auth="guest" aria-current="page" data-i18n="nav_register">რეგისტრაცია</a>
+          <a href="#" data-auth="user" data-action="logout" class="hidden" data-i18n="nav_logout">გასვლა</a>
+        </div>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-switch__btn" type="button" data-lang="ka" aria-label="ქართული">🇬🇪</button>
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-label="English">🇬🇧</button>
+        </div>
+        <div class="theme-switch" aria-label="Theme switch">
+          <button class="theme-switch__btn is-active" type="button" data-theme="dark">Dark Premium</button>
+          <button class="theme-switch__btn" type="button" data-theme="glass">Modern Glass</button>
+        </div>
+      </nav>
+      <p class="hero__eyebrow" data-i18n="auth_eyebrow">ავტორიზაცია</p>
+      <h1 data-i18n="register_page_title">ახალი ანგარიშის შექმნა</h1>
+      <p class="hero__lead" data-i18n="register_lead">რეგისტრაციით მიიღებ სწრაფ შეკვეთას და კომფორტულ გამოცდილებას.</p>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="panel auth-panel">
+      <h2 class="panel__title" data-i18n="register_panel_title">რეგისტრაცია</h2>
+      <form class="auth-form" id="registerForm">
+        <div class="field">
+          <label for="registerName" data-i18n="auth_name">სახელი</label>
+          <input id="registerName" name="name" type="text" minlength="2" required data-i18n-placeholder="auth_name_ph" placeholder="მაგ. ნიკა" />
+        </div>
+        <div class="field">
+          <label for="registerEmail" data-i18n="auth_email">ელფოსტა</label>
+          <input id="registerEmail" name="email" type="email" placeholder="name@example.com" required />
+        </div>
+        <div class="field">
+          <label for="registerPassword" data-i18n="auth_password">პაროლი</label>
+          <input id="registerPassword" name="password" type="password" minlength="6" required data-i18n-placeholder="auth_password_ph" placeholder="მინ. 6 სიმბოლო" />
+        </div>
+        <button class="btn btn--primary" type="submit" data-i18n="register_submit">ანგარიშის შექმნა</button>
+      </form>
+      <p class="muted"><span data-i18n="register_have_account">უკვე გაქვს ანგარიში?</span> <a href="login.html" data-auth="guest" data-i18n="nav_login">შესვლა</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <a class="brand" href="index.html" aria-label="TasteLab Home">
+          <span class="brand__logo" aria-hidden="true"></span>
+          <span class="brand__text">TasteLab</span>
+        </a>
+        <p class="muted" data-i18n="footer_desc_register">რეგისტრაცია 1 წუთში, შეკვეთა რამდენიმე კლიკში.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footer_nav">ნავიგაცია</h3>
+        <a href="index.html" data-i18n="nav_menu">მენიუ</a>
+        <a href="cart.html" data-i18n="nav_cart">კალათა</a>
+      </div>
+      <div>
+        <h3 data-i18n="footer_contact">კონტაქტი</h3>
+        <p>555994895</p>
+        <p>hello@tastelab.ge</p>
+        <div class="footer-lang">
+          <p class="muted footer-lang__label" data-i18n="footer_language">ენა</p>
+          <div class="lang-switch" aria-label="Language switcher">
+            <button class="lang-switch__btn" type="button" data-lang="ka" aria-label="ქართული">🇬🇪</button>
+            <button class="lang-switch__btn" type="button" data-lang="en" aria-label="English">🇬🇧</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="authStatus" class="status" role="status" aria-live="polite"></div>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth-state.js"></script>
+  <script src="auth-ui.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

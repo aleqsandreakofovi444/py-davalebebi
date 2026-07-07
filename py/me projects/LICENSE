@@ -1,0 +1,84 @@
+# MIT License
+
+## პირობები შესაბამისი თავისუფალი მხარდაჭერა
+
+Copyright (c) 2026 Georgian Driving License Test Project
+
+მხარდაჭერა ადგილი აქვს: ნებისმიერი პიროვნება უფლება აქვს ეს პროგრამა (აპლიკაცია) გამოიყენოს, დაასაქმოს, თავისუფლად მოიტანოს, შეცვალოს და გაავრცელოს შემდეგი პირობებით:
+
+## ნებისმიერი პირობა
+
+1. **კოპირება აღიარება**
+   - ეს ლიცენზია ყველა ტრანსფორმაციაში უნდა იყოს
+
+2. **სიახლე ხელმისაწვდომი**
+   - კოდის ხელმისაწვდომი მხედელობა უნდა იყოს
+
+3. **ლიცენზიის სტატუსი**
+   - მოდიფიკაციის შემთხვევაში ახალი ლიცენზია დაიკრძალა
+
+4. **მომხმარებელთა უფლებები**
+   - კერძო ან კომერციული გამოყენება დაშვებული
+
+5. **მხარდაჭერა**
+   - პროგრამა მოწვეულია "როგორც არის" საფუძველზე
+   - ხელმიკიდი გარანტია არ ეძებ
+
+## მოკლე აღწერა
+
+| ელემენტი           | აღწერა                                             |
+| ------------------ | -------------------------------------------------- |
+| **ნებისმიერი**     | კოპირება, დიაპაზონი, შეცვლა, კომერციული გამოყენება |
+| **მოთხოვნილებები** | ლიცენზიის შენარჩუნება, კოდის აღიარება              |
+| **პერაქტი**        | რა ლიცენზიაში გარანტიის იმპლიმენტაცია              |
+| **გამოყენება**     | თავი, კერძო, კომერციული                            |
+
+## სრული ტექსტი
+
+MIT ლიცენზიის სრული ტექსტი:
+
+```
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## კითხვები
+
+### კ: შემიძლია ეს აპლიკაცია კომერციულად გამოიყენო?
+
+პ: დიახ! MIT ლიცენზია დაშვებული აქვს კომერციული გამოყენება.
+
+### კ: უნდა დაასახელო ორიგინალური ავტორი?
+
+პ: დიახ, ლიცენზია და კოდი უნდა იყოს დაზღვეული.
+
+### კ: შემიძლია მე ახალი ლიცენზია დაამტკიცო?
+
+პ: დიახ! მე შევიცვალო ლიცენზია ცვლილების შემთხვევაში.
+
+### კ: გარანტიის აქვს?
+
+პ: არა, აპლიკაცია "როგორც არის" მოწვეულია გარანტიის გარეშე.
+
+---
+
+ეს ლიცენზია საერთო MIT ლიცენზიის ქართული ვერსია.

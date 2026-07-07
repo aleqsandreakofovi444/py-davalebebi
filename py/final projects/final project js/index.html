@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ონლაინ რესტორანი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__content">
+      <nav class="topbar" aria-label="მთავარი ნავიგაცია">
+        <a class="brand" href="index.html" aria-label="TasteLab Home">
+          <span class="brand__logo" aria-hidden="true"></span>
+          <span class="brand__text">TasteLab</span>
+        </a>
+        <div class="topbar__links">
+          <a href="index.html" aria-current="page" data-i18n="nav_menu">მენიუ</a>
+          <a href="cart.html" data-i18n="nav_cart">კალათა</a>
+          <a href="login.html" data-auth="guest" data-i18n="nav_login">შესვლა</a>
+          <a href="register.html" data-auth="guest" data-i18n="nav_register">რეგისტრაცია</a>
+          <a href="#" data-auth="user" data-action="logout" class="hidden" data-i18n="nav_logout">გასვლა</a>
+        </div>
+        <div class="lang-switch" aria-label="Language switcher">
+          <button class="lang-switch__btn" type="button" data-lang="ka" aria-label="ქართული">🇬🇪</button>
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-label="English">🇬🇧</button>
+        </div>
+        <div class="theme-switch" aria-label="Theme switch">
+          <button class="theme-switch__btn is-active" type="button" data-theme="dark">Dark Premium</button>
+          <button class="theme-switch__btn" type="button" data-theme="glass">Modern Glass</button>
+        </div>
+      </nav></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel filters" aria-label="ფილტრები">
+      <div class="panel__title-wrap">
+        <h2 class="panel__title" data-i18n="filters_title">ფილტრები</h2>
+        <button id="resetFiltersBtn" class="btn btn--ghost" type="button" data-i18n="filters_reset">გასუფთავება</button>
+      </div>
+
+      <div class="field">
+        <label for="categorySelect" data-i18n="filters_category">კატეგორია</label>
+        <select id="categorySelect"></select>
+      </div>
+
+      <div class="field field--inline">
+        <label class="check">
+          <input id="vegetarianCheck" type="checkbox" />
+          <span data-i18n="filters_veg">მხოლოდ ვეგეტარიანული</span>
+        </label>
+      </div>
+
+      <div class="field field--inline">
+        <label class="check">
+          <input id="nutsFreeCheck" type="checkbox" />
+          <span data-i18n="filters_nuts">თხილის გარეშე</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="spicyRange"><span data-i18n="filters_spicy">მაქსიმალური სიმწარე</span>: <strong id="spicyValue">4</strong></label>
+        <input id="spicyRange" type="range" min="0" max="4" value="4" />
+      </div>
+
+      <div class="field">
+        <label for="searchInput" data-i18n="filters_search">ძიება</label>
+        <input id="searchInput" type="search" placeholder="კერძის სახელი..." data-i18n-placeholder="filters_search_ph" />
+      </div>
+    </section>
+
+    <section class="panel products" aria-label="მენიუ">
+      <div class="panel__title-wrap">
+        <h2 class="panel__title" data-i18n="menu_title">მენიუ</h2>
+        <p id="productsCount" class="muted">0 პროდუქტი</p>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+      <p id="productsEmpty" class="empty hidden" data-i18n="products_empty">პროდუქტი ვერ მოიძებნა.</p>
+    </section>
+
+    <aside class="panel cart" aria-label="კალათა">
+      <div class="panel__title-wrap">
+        <h2 class="panel__title" data-i18n="cart_title">კალათა</h2>
+      </div>
+
+      <div id="cartList" class="cart-list"></div>
+      <p id="cartEmpty" class="empty" data-i18n="cart_empty">კალათა ცარიელია.</p>
+
+      <div class="cart-total">
+        <span data-i18n="cart_total">ჯამი</span>
+        <strong id="cartTotal">0.00 ₾</strong>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <a class="brand" href="index.html" aria-label="TasteLab Home">
+          <span class="brand__logo" aria-hidden="true"></span>
+          <span class="brand__text">TasteLab</span>
+        </a>
+        <p class="muted" data-i18n="footer_desc_home">სწრაფი შეკვეთა, სუფთა დიზაინი და კომფორტული მენიუს გამოცდილება.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footer_nav">ნავიგაცია</h3>
+        <a href="index.html" data-i18n="nav_menu">მენიუ</a>
+        <a href="cart.html" data-i18n="nav_cart">კალათა</a>
+        <a href="login.html" data-i18n="hero_auth_btn">ავტორიზაცია</a>
+      </div>
+      <div>
+        <h3 data-i18n="footer_contact">კონტაქტი</h3>
+        <p>555994895</p>
+        <p>hello@tastelab.ge</p>
+        <div class="footer-lang">
+          <p class="muted footer-lang__label" data-i18n="footer_language">ენა</p>
+          <div class="lang-switch" aria-label="Language switcher">
+            <button class="lang-switch__btn" type="button" data-lang="ka" aria-label="ქართული">🇬🇪</button>
+            <button class="lang-switch__btn" type="button" data-lang="en" aria-label="English">🇬🇧</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth-state.js"></script>
+  <script src="auth-ui.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "ანა გიორგაძე",
+    "roll_number": 1001,
+    "grade": "A"
+  },
+  {
+    "name": "დავით ქვეშელიძე",
+    "roll_number": 1002,
+    "grade": "B"
+  },
+  {
+    "name": "მარიამ თოდუა",
+    "roll_number": 1003,
+    "grade": "A"
+  },
+  {
+    "name": "გიორგი მელიქიძე",
+    "roll_number": 1004,
+    "grade": "C"
+  },
+  {
+    "name": "ელენე ჭიკაძე",
+    "roll_number": 1005,
+    "grade": "B"
+  },
+  {
+    "name": "luka mosiashvili 2000 a",
+    "roll_number": 1006,
+    "grade": "A"
+  },
+  {
+    "name": "ნინო გულუა",
+    "roll_number": 1007,
+    "grade": "D"
+  },
+  {
+    "name": "ზურაბ სიჭინავა",
+    "roll_number": 1008,
+    "grade": "B"
+  },
+  {
+    "name": "aleqsandre",
+    "roll_number": 3,
+    "grade": "A"
+  },
+  {
+    "name": "aleqsandre",
+    "roll_number": 4,
+    "grade": "A"
+  }
+]

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>საქართველოს მართვის მოწმობა - თეორიული ტესტი</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content auth-modal">
+        <div class="modal-header">
+          <h2>დაშვებულია ან რეგისტრაციის პროცესში</h2>
+          <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('login')">
+              დაშვებულია
+            </button>
+            <button class="tab-button" onclick="switchTab('register')">
+              რეგისტრაცია
+            </button>
+          </div>
+
+          <div id="loginTab" class="tab-content active">
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label>EmailEmail:</label>
+                <input type="email" id="loginEmail" required />
+              </div>
+              <div class="form-group">
+                <label>პაროლი:</label>
+                <input type="password" id="loginPassword" required />
+              </div>
+              <button type="submit" class="btn btn-primary">დაშვებულია</button>
+            </form>
+          </div>
+
+          <div id="registerTab" class="tab-content">
+            <form onsubmit="handleRegister(event)">
+              <div class="form-group">
+                <label>სახელი:</label>
+                <input type="text" id="registerName" required />
+              </div>
+              <div class="form-group">
+                <label>ფორმა:</label>
+                <input type="email" id="registerEmail" required />
+              </div>
+              <div class="form-group">
+                <label>პაროლი:</label>
+                <input type="password" id="registerPassword" required />
+              </div>
+              <div class="form-group">
+                <label>პაროლის დადასტურება:</label>
+                <input type="password" id="registerPasswordConfirm" required />
+              </div>
+              <button type="submit" class="btn btn-primary">რეგისტრაცია</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <i class="fas fa-car"></i>
+          <span>მართვის მოწმობა</span>
+        </div>
+        <div class="navbar-menu">
+          <button class="nav-btn" onclick="showHome()">მთავარი</button>
+          <button class="nav-btn" onclick="showProgress()">
+            ჩემი პროგრესი
+          </button>
+          <button class="nav-btn" onclick="showStats()">სტატისტიკა</button>
+          <button id="userMenuBtn" class="nav-btn" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i>
+          </button>
+          <div id="userMenu" class="user-menu">
+            <div class="user-info"></div>
+            <button onclick="handleLogout()" class="btn btn-danger btn-sm">
+              გამოსვლა
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+      <div class="container">
+        <div class="hero-section">
+          <h1>მართვის მოწმობის თეორიული ტესტი</h1>
+          <p>900 კითხვა საქართველოს მართვის კატეგორიების შესახებ</p>
+        </div>
+
+        <div class="categories-section">
+          <h2>აირჩიეთ კატეგორია</h2>
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Categories will be populated by JS -->
+          </div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+            <div class="stat-content">
+              <div class="stat-value" id="totalQuestions">900</div>
+              <div class="stat-label">სულ კითხვა</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-content">
+              <div class="stat-value" id="answeredCount">0</div>
+              <div class="stat-label">უპასუხო კითხვა</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-percent"></i></div>
+            <div class="stat-content">
+              <div class="stat-value" id="successRate">0%</div>
+              <div class="stat-label">სიტყვის სიხშირე</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <div class="quiz-info">
+            <h2 id="categoryTitle"></h2>
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+              <span id="questionNumber">1</span> /
+              <span id="totalQuestions2">50</span>
+            </div>
+          </div>
+          <div class="timer" id="timer">
+            <i class="fas fa-clock"></i>
+            <span id="timeDisplay">00:00</span>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <div class="question-section">
+            <h3 id="questionText"></h3>
+            <div id="answersContainer" class="answers-container">
+              <!-- Answers will be populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-secondary" onclick="previousQuestion()">
+            <i class="fas fa-arrow-left"></i> წინა
+          </button>
+          <button class="btn btn-primary" onclick="nextQuestion()">
+            <i class="fas fa-arrow-right"></i> შემდეგი
+          </button>
+          <button class="btn btn-success" onclick="finishQuiz()">
+            <i class="fas fa-flag-checkered"></i> დასრულება
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+      <div class="container">
+        <div class="results-container">
+          <div class="results-header">
+            <h1>ტესტი დასრულდა!</h1>
+          </div>
+
+          <div class="results-score">
+            <div class="score-circle">
+              <div class="score-percent" id="finalScore">0%</div>
+              <div class="score-label">თქვენი შედეგი</div>
+            </div>
+            <div class="score-details">
+              <div class="detail-item">
+                <span>სწორი პასუხები:</span>
+                <strong id="correctCount">0</strong>
+              </div>
+              <div class="detail-item">
+                <span>არასწორი პასუხები:</span>
+                <strong id="incorrectCount">0</strong>
+              </div>
+              <div class="detail-item">
+                <span>დრო:</span>
+                <strong id="totalTime">0:00</strong>
+              </div>
+              <div class="detail-item">
+                <span>კატეგორია:</span>
+                <strong id="resultCategory">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="resultMessage" class="result-message"></div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" onclick="retryQuiz()">
+              <i class="fas fa-redo"></i> ხელახლა ცდა
+            </button>
+            <button class="btn btn-secondary" onclick="showHome()">
+              <i class="fas fa-home"></i> მთავარი
+            </button>
+            <button class="btn btn-info" onclick="reviewAnswers()">
+              <i class="fas fa-eye"></i> პასუხების გადახედვა
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Screen -->
+    <div id="progressScreen" class="screen">
+      <div class="container">
+        <h1>ჩემი პროგრესი</h1>
+        <div class="progress-container" id="progressContainer">
+          <!-- Progress will be populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Screen -->
+    <div id="statsScreen" class="screen">
+      <div class="container">
+        <h1>სტატისტიკა</h1>
+        <div class="stats-grid" id="statsContainer">
+          <!-- Stats will be populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Screen -->
+    <div id="reviewScreen" class="screen">
+      <div class="container">
+        <div class="review-header">
+          <h1>პასუხების გადახედვა</h1>
+          <button class="btn btn-secondary" onclick="showHome()">
+            დახურვა
+          </button>
+        </div>
+        <div class="review-container" id="reviewContainer">
+          <!-- Review will be populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/quiz.js"></script>
+  </body>
+</html>

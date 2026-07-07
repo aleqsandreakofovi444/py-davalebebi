@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart API - Professional</title>
+  </head>
+  <body>
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🛒 Shopping Cart API</h1>
+        <div class="header-actions">
+          <button
+            id="darkModeBtn"
+            class="theme-toggle"
+            title="Toggle Dark Mode"
+          >
+            🌙
+          </button>
+          <button id="settingsBtn" class="settings-btn" title="Settings">
+            ⚙️
+          </button>
+          <div id="userInfo" class="user-info hidden">
+            <span id="userName"></span>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+          </div>
+          <button id="loginBtn" class="login-btn">Login</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Settings Sidebar -->
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-content">
+        <h3>⚙️ Settings</h3>
+        <div class="setting-group">
+          <label>API Base URL:</label>
+          <input
+            type="text"
+            id="apiUrl"
+            placeholder="e.g., https://api.example.com"
+          />
+        </div>
+        <div class="setting-group">
+          <label>Request Timeout (ms):</label>
+          <input type="number" id="timeoutInput" min="1000" value="10000" />
+        </div>
+        <div class="setting-group">
+          <label>Max Retries:</label>
+          <input type="number" id="retriesInput" min="0" max="10" value="3" />
+        </div>
+        <button id="saveSettings" class="btn btn-primary">Save Settings</button>
+        <button id="closeSettings" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>🔐 Login</h2>
+        <form id="loginForm">
+          <input type="email" id="email" placeholder="Email" required />
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+        <p class="auth-note">Demo: use any email/password</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Search Bar -->
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-bar"
+          placeholder="🔍 Search products..."
+        />
+        <button id="exportBtn" class="btn btn-secondary" title="Export Data">
+          📥 Export
+        </button>
+      </div>
+
+      <div class="tabs">
+        <button
+          id="tab-errors"
+          class="tab-btn active"
+          data-tab="errors-section"
+        >
+          📄 Errors (GET)
+        </button>
+        <button id="tab-cart" class="tab-btn" data-tab="cart-section">
+          ➕ Manage Cart
+        </button>
+        <button id="tab-display" class="tab-btn" data-tab="display-section">
+          📊 Cart Display
+        </button>
+        <button id="tab-stats" class="tab-btn" data-tab="stats-section">
+          📈 Statistics
+        </button>
+        <button id="tab-payment" class="tab-btn" data-tab="payment-section">
+          💳 Payment
+        </button>
+      </div>
+
+      <!-- Language Errors Section -->
+      <div id="errors-section" class="tab-content active">
+        <h2>📄 Language Errors</h2>
+        <button id="fetchBtn" class="fetch-btn">Fetch Errors</button>
+        <div id="loading" class="loading hidden">Loading...</div>
+        <div id="errorMsg" class="error hidden"></div>
+        <div id="results" class="results"></div>
+      </div>
+
+      <!-- Shopping Cart Management Section -->
+      <div id="cart-section" class="tab-content hidden">
+        <h2>➕ Manage Cart</h2>
+
+        <!-- Add Product Form -->
+        <div class="form-group">
+          <h3>Add Product (POST)</h3>
+          <form id="addProductForm" class="form">
+            <input
+              type="text"
+              id="productId"
+              placeholder="Product ID"
+              required
+            />
+            <input
+              type="number"
+              id="quantity"
+              placeholder="Quantity"
+              min="1"
+              value="1"
+              required
+            />
+            <input
+              type="number"
+              id="price"
+              placeholder="Price"
+              min="0"
+              step="0.01"
+            />
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+          </form>
+        </div>
+
+        <!-- Update Product Form -->
+        <div class="form-group">
+          <h3>Update Quantity (PATCH)</h3>
+          <form id="updateProductForm" class="form">
+            <input
+              type="text"
+              id="updateProductId"
+              placeholder="Product ID"
+              required
+            />
+            <input
+              type="number"
+              id="updateQuantity"
+              placeholder="New Quantity"
+              min="1"
+              value="1"
+              required
+            />
+            <button type="submit" class="btn btn-warning">
+              Update Quantity
+            </button>
+          </form>
+        </div>
+
+        <!-- Delete Product Form -->
+        <div class="form-group">
+          <h3>Remove Product (DELETE)</h3>
+          <form id="deleteProductForm" class="form">
+            <input
+              type="text"
+              id="deleteProductId"
+              placeholder="Product ID"
+              required
+            />
+            <button type="submit" class="btn btn-danger">
+              Remove from Cart
+            </button>
+          </form>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="cartLoading" class="loading hidden">Processing...</div>
+        <div id="cartError" class="error hidden"></div>
+        <div id="cartSuccess" class="success hidden"></div>
+        <div id="cartResponse" class="response-container"></div>
+      </div>
+
+      <!-- Cart Display Section -->
+      <div id="display-section" class="tab-content hidden">
+        <h2>📊 Shopping Cart Display</h2>
+        <div class="cart-info">
+          <div class="info-item">
+            <span class="info-label">Total Items:</span>
+            <span id="totalItems" class="info-value">0</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Total Price:</span>
+            <span id="totalPrice" class="info-value">$0.00</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Last Updated:</span>
+            <span id="lastUpdated" class="info-value">Never</span>
+          </div>
+        </div>
+        <div id="cartDisplay" class="cart-display"></div>
+        <button
+          id="clearCartBtn"
+          class="btn btn-danger"
+          style="margin-top: 20px"
+        >
+          Clear Cart
+        </button>
+      </div>
+
+      <!-- Statistics Section -->
+      <div id="stats-section" class="tab-content hidden">
+        <h2>📈 Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h4>Total Requests</h4>
+            <p id="totalRequests" class="stat-value">0</p>
+          </div>
+          <div class="stat-card">
+            <h4>Successful Requests</h4>
+            <p id="successRequests" class="stat-value">0</p>
+          </div>
+          <div class="stat-card">
+            <h4>Failed Requests</h4>
+            <p id="failedRequests" class="stat-value">0</p>
+          </div>
+          <div class="stat-card">
+            <h4>Success Rate</h4>
+            <p id="successRate" class="stat-value">0%</p>
+          </div>
+          <div class="stat-card">
+            <h4>Avg Response Time</h4>
+            <p id="avgResponseTime" class="stat-value">0ms</p>
+          </div>
+          <div class="stat-card">
+            <h4>Products in Cart</h4>
+            <p id="productsCount" class="stat-value">0</p>
+          </div>
+        </div>
+        <button id="resetStats" class="btn btn-secondary">
+          Reset Statistics
+        </button>
+      </div>
+
+      <!-- Payment Section -->
+      <div id="payment-section" class="tab-content hidden">
+        <h2>💳 Payment Processing</h2>
+        <div class="payment-form-group">
+          <h3>Payment Details</h3>
+          <form id="paymentForm" class="form payment-form">
+            <div class="form-row">
+              <input
+                type="text"
+                id="cardName"
+                placeholder="Cardholder Name"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <input
+                type="text"
+                id="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <input
+                type="text"
+                id="cardExpiry"
+                placeholder="MM/YY"
+                maxlength="5"
+                required
+              />
+              <input
+                type="text"
+                id="cardCVV"
+                placeholder="CVV"
+                maxlength="3"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <input
+                type="email"
+                id="paymentEmail"
+                placeholder="Email"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <select id="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="credit-card">Credit Card</option>
+                <option value="debit-card">Debit Card</option>
+                <option value="paypal">PayPal</option>
+                <option value="bank-transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div class="payment-summary">
+              <p>Amount to Pay: <strong id="paymentAmount">$0.00</strong></p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Process Payment
+            </button>
+          </form>
+        </div>
+        <div id="paymentLoading" class="loading hidden">
+          Processing payment...
+        </div>
+        <div id="paymentError" class="error hidden"></div>
+        <div id="paymentSuccess" class="success hidden"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>🚀 Professional Shopping Cart API | v1.0.0 | Built with ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
